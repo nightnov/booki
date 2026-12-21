@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#1C1917;background:#EDE8F0;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+
+/* Fond : la bibliothèque */
+.fond{position:fixed;inset:0;z-index:-2;background:#EDE8F0 url(fond.jpg) center 62%/cover no-repeat}
+@supports (background-image:url(fond.webp)){.fond{background-image:image-set(url(fond.webp) type("image/webp"),url(fond.jpg) type("image/jpeg"))}}
+.voile{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(248,246,250,.92) 0%,rgba(248,246,250,.82) 30%,rgba(248,246,250,.45) 48%,rgba(248,246,250,0) 66%)}
+.page-carte .voile{background:rgba(248,246,250,.5)}
+
+/* Barre du haut */
+.barre{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:32px;height:54px;padding:0 7px 0 22px;border-radius:999px;background:#fff;box-shadow:0 6px 24px rgba(28,25,23,.12)}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.logo span{color:#FF1A1A}
+.barre nav{display:flex;gap:26px}
+.barre nav a{font-size:14px;font-weight:500;color:#57534E}
+.barre nav a[aria-current]{color:#1C1917;font-weight:600}
+.barre nav a:hover{color:#1C1917}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:#1C1917;color:#fff;font-size:16px;font-weight:600;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#000;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.petit{height:40px;padding:0 18px;font-size:14px}
+.btn svg{width:22px;height:22px;flex-shrink:0}
+.btn[aria-disabled=true]{background:#78716C;pointer-events:none}
+.menu-btn{display:none;width:42px;height:42px;border:0;background:none;border-radius:50%;cursor:pointer;align-items:center;justify-content:center;color:#1C1917}
+
+/* Accueil */
+.accueil{min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:140px 20px 0;overflow:hidden}
+.accueil h1{margin:0;font-size:clamp(44px,6.2vw,84px);font-weight:800;line-height:1;letter-spacing:-.045em}
+.accueil p{margin:18px 0 0;font-size:clamp(16px,1.4vw,19px);line-height:1.5}
+.accueil .btn{margin-top:26px}
+.telephone{margin-top:auto;padding-top:60px;width:300px}
+.telephone div{border-radius:42px 42px 0 0;background:#1C1917;padding:10px 10px 0;box-shadow:0 40px 80px rgba(28,25,23,.35);height:360px;overflow:hidden}
+.telephone img{border-radius:33px 33px 0 0;width:100%}
+.br-tel{display:none}
+
+/* Pages en carte */
+.carte{width:min(640px,calc(100% - 32px));margin:110px auto 40px;border-radius:28px;background:rgba(255,255,255,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:40px;display:flex;flex-direction:column;gap:18px}
+.carte h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.carte p{margin:0;font-size:15.5px;line-height:1.55;color:#57534E}
+.gris{color:#57534E}
+.q{border-top:1px solid rgba(28,25,23,.1);padding-top:14px}
+.q h2{margin:0;font-size:16px;font-weight:700}
+.q p{margin-top:4px}
+.etapes{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:e}
+.etapes li{display:flex;gap:12px;font-size:15px;line-height:1.45;counter-increment:e}
+.etapes li::before{content:counter(e) ".";font-weight:700;width:20px;flex-shrink:0}
+.email{font-size:22px;font-weight:700;word-break:break-all}
+.lien{font-size:14px;color:#57534E;text-decoration:underline}
+.bloc h2{margin:0;font-size:15px;font-weight:700}
+.bloc p{margin-top:3px;font-size:14.5px}
+.large{display:flex;width:100%}
+
+/* Menu téléphone */
+.menu-tel{display:none}
+
+@media (max-width:720px){
+  .barre{left:16px;right:16px;transform:none;justify-content:space-between;padding:0 6px 0 18px;gap:0;height:52px;top:16px}
+  .barre nav,.barre .btn{display:none}
+  .menu-btn{display:flex}
+  .fond{background-image:url(fond-tel.jpg);background-position:center}
+  @supports (background-image:url(fond-tel.webp)){.fond{background-image:image-set(url(fond-tel.webp) type("image/webp"),url(fond-tel.jpg) type("image/jpeg"))}}
+  .voile{background:linear-gradient(180deg,rgba(248,246,250,.93) 0%,rgba(248,246,250,.82) 34%,rgba(248,246,250,.4) 50%,rgba(248,246,250,0) 64%)}
+  .accueil{padding-top:110px}
+  .br-ordi{display:none}.br-tel{display:inline}
+  .telephone{width:230px;padding-top:40px}
+  .telephone div{border-radius:32px 32px 0 0;padding:8px 8px 0;height:300px}
+  .telephone img{border-radius:25px 25px 0 0}
+  .carte{margin-top:84px;padding:24px}
+  .carte h1{font-size:32px}
+  .menu-tel{position:fixed;inset:0;z-index:9;background:rgba(248,246,250,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:110px 24px 36px;flex-direction:column}
+  .menu-tel.ouvert{display:flex}
+  .menu-tel a.grand{font-size:30px;font-weight:700;letter-spacing:-.03em;margin-bottom:22px}
+  .menu-tel .btn{margin-top:auto}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
